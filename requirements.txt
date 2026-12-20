@@ -1,2 +1,2 @@
 jsonschema[format]>=4.23,<5
-cryptography>=50.0.2,<51
+cryptography>=51.0.1,<52
