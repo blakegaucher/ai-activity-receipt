@@ -16,7 +16,7 @@ pydantic==2.14.1
 pydantic-core==2.50.1
 pygments==2.21.0
 pytest==8.4.2
-setuptools==84.0.0
+setuptools==84.1.0
 starlette==1.9.0
 typing-extensions==4.16.0
 typing-inspection==0.4.4
