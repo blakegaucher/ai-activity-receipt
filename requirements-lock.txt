@@ -7,7 +7,7 @@ attrs==26.1.0
 cffi==2.1.1
 cryptography==51.0.1
 fqdn==1.6.0
-idna==3.21
+idna==3.22
 isoduration==20.11.0
 jsonpointer==3.12
 jsonschema==4.26.0
