@@ -56,6 +56,8 @@ Identifiers should remain stable enough to connect the Receipt to its supporting
 
 The candidate JSON Schema requires the core identity/version fields. The semantic validator assumes those structural requirements have been checked.
 
+**Interpretation:** Identity-field completeness is not identity authentication or proof of authority. A syntactically valid agent or principal identifier may still be self-asserted; evidence binding that identifier to an authenticated principal, and evidence of authority for the specific action, must be evaluated separately (see INV-03).
+
 ---
 
 ## INV-02 — Registered and unambiguous material sources
@@ -226,6 +228,8 @@ A derived Receipt should preserve integrity links sufficient to determine which 
 ### Boundary
 
 The current validator checks structural presence/format for required integrity fields. It does **not** recompute a canonical-record hash because the public Receipt fixture does not include the full canonical record bytes needed for cryptographic verification.
+
+**Interpretation:** A digest match against a trusted reference supports byte integrity; it is not by itself evidence of authorship, creation time, authorization, or independent reproduction. Those claims require appropriate separate evidence. See NIST's [Secure Hash Standard](https://csrc.nist.gov/pubs/fips/180-4/final) and [Digital Signature Standard](https://csrc.nist.gov/pubs/fips/186-5/final) for the distinction between hashing and signed authentication. These references do not establish that this candidate validator implements either signature verification or trusted timestamping.
 
 **Executable in candidate-v0.2:** structural only.
 
