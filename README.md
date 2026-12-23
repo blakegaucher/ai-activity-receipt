@@ -53,6 +53,14 @@ A passing run reproduces repository-local deterministic/synthetic checks only. I
 ---
 ## Project resources
 
+### Visual walkthrough (illustrative)
+
+[![Ledger Gate: a denied action, an evidence record, and pending verification](docs/visuals/ledger-gate.png)](docs/visuals/ledger-gate.png)
+
+[Watch the six-second animation](docs/visuals/ledger-gate.mp4) · [Download the interactive HTML](docs/visuals/ledger-gate.html) · [Inspect the example fields](examples/sample-receipt.json)
+
+The graphic is an illustrative companion, not a validator, attestation, independent verification, or security certification. Download and open the HTML locally to exercise the controls. The animation demonstrates a blocked action based on the existing public sample; the placeholder hash is not computed proof.
+
 - [Human-readable illustrative receipt](examples/sample-receipt-human-readable.md)
 - [Machine-readable sample Activity Receipt](examples/sample-receipt.json)
 - [Valid authorization fixture](examples/valid-completed-authorized-action.json)
