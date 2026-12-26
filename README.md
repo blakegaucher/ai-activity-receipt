@@ -20,11 +20,19 @@ The project is developing a **model-neutral activity record and human-facing rec
 - **Security:** validation and CodeQL workflows are active; this is not a security certification or proof of zero vulnerabilities.
 - **License:** project-authored public repository material is licensed under the **Apache License 2.0**. This does **not** authorize release of future private human-study/participant/reviewer/hidden-analysis material, transfer third-party rights, or grant trademark/endorsement rights in Ancient Immortal Art or AI Activity Receipt. See [LICENSE](LICENSE), [NOTICE](NOTICE), [Licensing Status](docs/LICENSING.md), and [License Preflight](docs/LICENSE-PREFLIGHT.md).
 
+## Start here
+
+- Want to see what a receipt contains? Begin with the [illustrative receipt](#illustrative-receipt).
+- Want to verify the software? Begin with [repository-local checks](#reproduce-the-repository-local-checks).
+- Want to understand what the tests establish? Read the [validation status](#validation-status).
+- Looking for a specific technical document? Browse [project resources](#project-resources).
+
 ## For prospective evaluators and customer-discovery participants
 
 If you use AI in document review, research, finance/accounting, legal/policy review, or professional reporting and still need a person to verify the result, start with the [Prospective Evaluator Pack](docs/PROSPECTIVE-EVALUATOR-PACK.md).
 
 It explains:
+
 - the current workflow/buyer hypothesis;
 - what a first 20-minute discovery conversation needs (no confidential files required);
 - the minimum de-identified evidence package for any later retrospective evaluation;
@@ -51,7 +59,10 @@ For an independent clean-room attempt, see [Independent Reproduction Handoff](do
 A passing run reproduces repository-local deterministic/synthetic checks only. It does not establish human benefit, standards conformance, production security, or commercial validation.
 
 ---
+
 ## Project resources
+
+### Examples and schemas
 
 - [Human-readable illustrative receipt](examples/sample-receipt-human-readable.md)
 - [Machine-readable sample Activity Receipt](examples/sample-receipt.json)
@@ -59,6 +70,9 @@ A passing run reproduces repository-local deterministic/synthetic checks only. I
 - [Intentionally invalid authorization fixture](examples/invalid-completed-with-denied-authorization.json)
 - [Candidate JSON Schema](activity-receipt.schema.json)
 - [Candidate Canonical Activity Record Schema](activity-record.schema.json)
+
+### Record design, provenance and authorization
+
 - [Canonical Record Design and Derivation](docs/CANONICAL-RECORD.md)
 - [Integrity and Attestation Direction](docs/ATTESTATION.md)
 - [Attestation Trust Policy](docs/ATTESTATION-TRUST-POLICY.md)
@@ -68,6 +82,9 @@ A passing run reproduces repository-local deterministic/synthetic checks only. I
 - [Multi-Hop v0.2 Research Profile](docs/MULTI-HOP-V0.2.md)
 - [Heterogeneous Workflow Pilot](docs/WORKFLOW-PILOT.md)
 - [C2PA Evidence-Reference Evaluation](docs/C2PA-EVIDENCE-REFERENCES.md)
+
+### Fixtures, validation and reproducibility
+
 - [Canonical Record Example](examples/canonical-record.json)
 - [Expected Derived Receipt](examples/derived-receipt.json)
 - [Candidate Invariants](docs/INVARIANTS.md)
@@ -78,11 +95,17 @@ A passing run reproduces repository-local deterministic/synthetic checks only. I
 - [Project Continuity Snapshot](docs/PROJECT-CONTINUITY-2026-09-20.md)
 - [One-Command Reproducibility Suite](docs/REPRODUCIBILITY.md)
 - [Independent Reproduction Handoff](docs/EXTERNAL-REPRODUCTION-HANDOFF.md)
+
+### Interoperability research
+
 - [Interoperability Research Snapshot](docs/INTEROPERABILITY.md)
 - [Prior-Art Landscape Snapshot — 2026-09-23](docs/PRIOR-ART-LANDSCAPE-2026-09-23.md)
 - [Machine-Readable Interoperability Crosswalk](docs/MACHINE-READABLE-MAPPINGS.md)
 - [OpenTelemetry GenAI Adapter Prototype](docs/OTEL-ADAPTER.md)
 - [MCP 2026-07-28 Adapter Prototype](docs/MCP-ADAPTER.md)
+
+### Human-study development (not frozen)
+
 - [AR-P003 v0.3 Preregistration Draft](docs/AR-P003-V0.3-PROTOCOL.md)
 - [AR-P003 v0.3 Reviewer Instructions Draft](docs/AR-P003-V0.3-REVIEWER-INSTRUCTIONS-DRAFT.md)
 - [AR-P003 v0.3 Methodology Decision Support](docs/AR-P003-V0.3-DECISION-SUPPORT.md)
@@ -92,6 +115,9 @@ A passing run reproduces repository-local deterministic/synthetic checks only. I
 - [AR-P003 v0.3 Methodology Decision Ledger](docs/AR-P003-V0.3-METHODOLOGY-DECISIONS.md)
 - [AR-P003 v0.3 Leakage and Presentation Audit](docs/AR-P003-V0.3-LEAKAGE-AUDIT.md)
 - [AR-P003 v0.3 Benchmark Workspace](benchmark/arp003_v0_3/README.md)
+
+### Roadmap, security, licensing and maintenance
+
 - [Project Roadmap](docs/ROADMAP.md)
 - [Remaining Gates Dashboard](docs/REMAINING-GATES.md)
 - [Changelog](CHANGELOG.md)
@@ -104,7 +130,9 @@ A passing run reproduces repository-local deterministic/synthetic checks only. I
 - [Licensing Status](docs/LICENSING.md)
 - [License Decision Preflight](docs/LICENSE-PREFLIGHT.md)
 - [Executable validator](validate_receipts.py)
+
 ---
+
 ## The problem
 
 AI-agent activity is often fragmented across provider logs, application traces, tool calls, policy systems, approval records, and human confirmations.
@@ -132,7 +160,9 @@ The project is being developed around three layers:
 2. **Canonical Activity Record** — a normalized, append-oriented machine record that preserves identities, authority, provenance, events, verification, incidents, and integrity links.
 3. **Activity Receipt View** — a compact human-facing summary derived from the canonical record.
 
-A candidate canonical-record schema and deterministic derivation utility are now published. The synthetic derivation test filters non-material source/event records, generates a Receipt, binds it to the parsed canonical record under a documented project-local SHA-256 serialization profile, and validates the result against the Receipt schema/invariants.
+A candidate canonical-record schema and deterministic derivation utility are now published.
+
+The synthetic derivation test filters non-material source/event records, generates a Receipt, binds it to the parsed canonical record under a documented project-local SHA-256 serialization profile, and validates the result against the Receipt schema/invariants.
 
 The receipt is intended to summarize and index evidence, **not invent new facts**.
 
@@ -267,7 +297,21 @@ A candidate **AR-P003 v0.3 preregistration draft and scoring workspace are now p
 - freeze hashes for protocol/corpus/scorer artifacts;
 - independent human reviewers as the evidence arm required for any human-benefit claim.
 
-The v0.3 protocol is **not frozen or executed**. Five methodology choices are now explicit: the three-condition structured-control comparison, integrated challenge strata, a relevant-professional reviewer population with prespecified eligibility/exclusion and no-external-assistance rules, the binary primary endpoint `correct_completion_by_180s`, and `primary_timing_clock = wall_deadline_with_hidden_sensitivity`. Wall elapsed time is primary; hidden/background time remains inside the 180-second deadline; active time remains secondary/sensitivity. The meaningful effect/precision target remains unresolved, and the timing/exclusions implementation gate still requires timeout/technical-failure/browser-device freeze checks. Reviewer recruitment is not authorized. Historical alternatives and source conflicts remain preserved in the [Methodology Decision Ledger](docs/AR-P003-V0.3-METHODOLOGY-DECISIONS.md), [Primary Endpoint Decision](docs/AR-P003-V0.3-PRIMARY-ENDPOINT-DECISION-2026-09-21.md), [Primary Timing Clock Decision](docs/AR-P003-V0.3-PRIMARY-TIMING-CLOCK-DECISION-2026-09-23.md), and [Decision Support](docs/AR-P003-V0.3-DECISION-SUPPORT.md).
+The v0.3 protocol is **not frozen or executed**.
+
+Five methodology choices are now explicit:
+
+- The three-condition structured-control comparison.
+- Integrated challenge strata.
+- A relevant-professional reviewer population with prespecified eligibility/exclusion and no-external-assistance rules.
+- The binary primary endpoint `correct_completion_by_180s`.
+- `primary_timing_clock = wall_deadline_with_hidden_sensitivity`.
+
+Wall elapsed time is primary; hidden/background time remains inside the 180-second deadline; active time remains secondary/sensitivity.
+
+The meaningful effect/precision target remains unresolved, and the timing/exclusions implementation gate still requires timeout/technical-failure/browser-device freeze checks. Reviewer recruitment is not authorized.
+
+Historical alternatives and source conflicts remain preserved in the [Methodology Decision Ledger](docs/AR-P003-V0.3-METHODOLOGY-DECISIONS.md), [Primary Endpoint Decision](docs/AR-P003-V0.3-PRIMARY-ENDPOINT-DECISION-2026-09-21.md), [Primary Timing Clock Decision](docs/AR-P003-V0.3-PRIMARY-TIMING-CLOCK-DECISION-2026-09-23.md), and [Decision Support](docs/AR-P003-V0.3-DECISION-SUPPORT.md).
 
 Sample-size/power planning, final corpus, final reviewer instructions, ethics/REB/IRB review or documented determination as applicable, assignment/analysis freeze, and final hashes still must be completed before confirmatory human data collection.
 
@@ -298,7 +342,9 @@ A dated [Interoperability Research Snapshot](docs/INTEROPERABILITY.md) records c
 - **OAuth 2.0 Rich Authorization Requests (RFC 9396)**;
 - relevant **NIST AI-agent identity and authorization** work.
 
-Executable interoperability prototypes are published for both [OpenTelemetry GenAI](docs/OTEL-ADAPTER.md) and [MCP 2026-07-28](docs/MCP-ADAPTER.md). Both target the canonical Activity Record before Receipt derivation, deliberately separate observed execution from authorization evidence, and minimize copied protocol content. A [machine-readable candidate crosswalk](docs/MACHINE-READABLE-MAPPINGS.md) now records and validates source-to-record mapping decisions across OpenTelemetry, MCP, PROV, OAuth RAR, OAuth Token Exchange, C2PA, and A2A.
+Executable interoperability prototypes are published for both [OpenTelemetry GenAI](docs/OTEL-ADAPTER.md) and [MCP 2026-07-28](docs/MCP-ADAPTER.md). Both target the canonical Activity Record before Receipt derivation, deliberately separate observed execution from authorization evidence, and minimize copied protocol content.
+
+A [machine-readable candidate crosswalk](docs/MACHINE-READABLE-MAPPINGS.md) now records and validates source-to-record mapping decisions across OpenTelemetry, MCP, PROV, OAuth RAR, OAuth Token Exchange, C2PA, and A2A.
 
 These remain research mappings and synthetic engineering tests. No standards-conformance, certification, endorsement, production-readiness, or real-world interoperability claim is made here.
 
