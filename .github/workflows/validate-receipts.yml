@@ -105,6 +105,9 @@ jobs:
       - name: Run third-party inventory preflight
         run: python research/validate_third_party_inventory.py
 
+      - name: Run dependency inventory regression tests
+        run: python -m unittest discover -s research -p 'test_third_party_inventory.py' -v
+
       - name: Validate repository-local Markdown links
         run: |
           python research/validate_markdown_links.py --self-test
