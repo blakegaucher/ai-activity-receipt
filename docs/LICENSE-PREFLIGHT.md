@@ -27,7 +27,7 @@ Observed upstream license files were originally reviewed on 2026-09-19; the live
 | Dependency | Current project range | Upstream repository | Observed upstream license | Vendored here? |
 | --- | --- | --- | --- | --- |
 | `jsonschema` | `jsonschema[format]>=4.23,<5` | `python-jsonschema/jsonschema` | MIT | No |
-| `cryptography` | `cryptography>=50.0.1,<51` | `pyca/cryptography` | Apache-2.0 **or** BSD-3-Clause | No |
+| `cryptography` | `cryptography>=51.0.1,<52` | `pyca/cryptography` | Apache-2.0 **or** BSD-3-Clause | No |
 
 The exact CI snapshot in `requirements-lock.txt` contains transitive packages. Their package names are recorded in `research/third-party-inventory.json`; their source is not vendored here. Review exact upstream terms before redistributing or vendoring third-party source/assets.
 
@@ -68,6 +68,10 @@ Apache-2.0 does not grant trademark rights. Ancient Immortal Art and AI Activity
 
 ARC / solver and other competition lanes remain separate. Do not transfer this licensing decision into another repository or competition without checking that lane's current rules.
 
+## Declaration reconciliation — 2026-12-26
+
+The original September license evidence and owner decision remain historical. Current source declarations are tracked separately in the machine-readable inventory: exact main validation requirements and 21 pinned lock lines; pilot build requirement, supported Python range, runtime and test extras from `pyproject.toml`; and 22 lines of pilot CI constraints from `requirements-pilot-ci.txt`. The pilot constraints are used by pip as constraints, not an assertion that every listed package is installed. The separate HTTPX2-related package provenance review does not turn this inventory into a complete installed SBOM or a new license determination. The existing non-vendoring, private material, trademark and competition boundaries are unchanged.
+
 ## Machine-readable preflight
 
 Run:
@@ -76,7 +80,7 @@ Run:
 python research/validate_third_party_inventory.py
 ```
 
-The check verifies direct requirements, workflow Action repositories, lock-package names, non-vendoring status, the Apache-2.0 `LICENSE`, `NOTICE` attribution, and the private/third-party/trademark boundaries. The aggregate reproducibility suite also binds `LICENSE` and `NOTICE`.
+The check verifies exact direct requirements, lock pins, separate pilot declarations and constraints, checked workflow Action repositories, lock-package names, non-vendoring status, the Apache-2.0 `LICENSE`, `NOTICE` attribution, and the private/third-party/trademark boundaries. The aggregate reproducibility suite also binds `LICENSE` and `NOTICE`.
 
 ## Evidence boundary
 

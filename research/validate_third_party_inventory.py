@@ -3,7 +3,7 @@
 
 This does not validate legal compatibility. It detects drift between direct
 Python requirements / GitHub Actions repositories and the documented inventory,
-verifies the exact lock-package name snapshot, and guards the deliberate
+verifies exact declared requirements, pins, pilot constraints, and lock-package names, and guards the deliberate
 Apache-2.0 repository-license state and its private/third-party boundaries.
 """
 
@@ -12,15 +12,19 @@ from __future__ import annotations
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "research" / "third-party-inventory.json"
 REQUIREMENTS = ROOT / "requirements.txt"
 LOCK = ROOT / "requirements-lock.txt"
+PILOT_PROJECT = ROOT / "pyproject.toml"
+PILOT_CONSTRAINTS = ROOT / "requirements-pilot-ci.txt"
 WORKFLOWS = [
     ROOT / ".github" / "workflows" / "validate-receipts.yml",
     ROOT / ".github" / "workflows" / "codeql.yml",
+    ROOT / ".github" / "workflows" / "readonly-pilot.yml",
 ]
 LICENSING_DOC = ROOT / "docs" / "LICENSING.md"
 LICENSE_FILE = ROOT / "LICENSE"
@@ -45,20 +49,100 @@ def workflow_repositories(text: str) -> set[str]:
     return repos
 
 
+def declaration_lines(text: str) -> list[str]:
+    return [line.strip() for line in text.splitlines()
+            if line.strip() and not line.lstrip().startswith("#")]
+
+
+def compare_declarations(label: str, actual: object, documented: object) -> list[str]:
+    """Conservative exact textual parity, not dependency resolution."""
+    errors = []
+    for side, values in (("manifest", actual), ("inventory", documented)):
+        if not isinstance(values, list) or any(
+            not isinstance(value, str) or not value.strip() or value != value.strip()
+            for value in values
+        ):
+            errors.append(f"{label}: {side} must be a list of nonempty stripped strings")
+        elif len(set(values)) != len(values):
+            errors.append(f"{label}: duplicate {side} declaration")
+        else:
+            names = [requirement_name(value) for value in values]
+            if any(name is None for name in names):
+                errors.append(f"{label}: malformed {side} declaration")
+            elif len(set(names)) != len(names):
+                errors.append(f"{label}: duplicate {side} package name")
+    if not errors and sorted(actual) != sorted(documented):
+        errors.append(f"{label}: exact declaration drift")
+    return errors
+
+
+def declaration_errors(inventory: dict, requirements_text: str, lock_text: str,
+                       pilot_project: dict, pilot_constraints_text: str) -> list[str]:
+    errors = []
+    raw_direct = inventory.get("direct_python_dependencies")
+    if not isinstance(raw_direct, list) or any(not isinstance(item, dict) for item in raw_direct):
+        documented_direct = None
+    else:
+        documented_direct = [item.get("requirement") for item in raw_direct]
+    errors += compare_declarations("direct requirements", declaration_lines(requirements_text), documented_direct)
+    errors += compare_declarations("validation lock pins", declaration_lines(lock_text), inventory.get("validation_lock_requirements"))
+    pilot = inventory.get("pilot_dependency_declarations")
+    if not isinstance(pilot, dict):
+        return errors + ["pilot dependency declarations must be an object"]
+    if pilot.get("installed_package_inventory_verified") is not False:
+        errors.append("pilot declarations must not assert installed-package inventory verification")
+    build = pilot_project.get("build-system")
+    project = pilot_project.get("project")
+    if not isinstance(build, dict) or not isinstance(project, dict):
+        return errors + ["pilot project build-system/project must be objects"]
+    optional = project.get("optional-dependencies")
+    if not isinstance(optional, dict):
+        return errors + ["pilot optional-dependencies must be an object"]
+    for label, actual, expected in (
+        ("pilot build", build.get("requires"), pilot.get("build_system")),
+        ("pilot runtime", project.get("dependencies"), pilot.get("runtime")),
+        ("pilot test", optional.get("test"), pilot.get("test")),
+        ("pilot constraints", declaration_lines(pilot_constraints_text), pilot.get("constraints")),
+    ):
+        errors += compare_declarations(label, actual, expected)
+    if set(optional) != {"test"}:
+        errors.append("pilot optional-dependencies groups changed")
+    python_range = project.get("requires-python")
+    if not isinstance(python_range, str) or not python_range.strip() or python_range != pilot.get("requires_python"):
+        errors.append("pilot Python range drift")
+    return errors
+
+
 def main() -> int:
     try:
         inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
         requirements_text = REQUIREMENTS.read_text(encoding="utf-8")
         lock_text = LOCK.read_text(encoding="utf-8")
+        pilot_project = tomllib.loads(PILOT_PROJECT.read_text(encoding="utf-8"))
+        pilot_constraints_text = PILOT_CONSTRAINTS.read_text(encoding="utf-8")
         workflow_text = "\n".join(path.read_text(encoding="utf-8") for path in WORKFLOWS)
         licensing_text = LICENSING_DOC.read_text(encoding="utf-8")
         license_text = LICENSE_FILE.read_text(encoding="utf-8")
         notice_text = NOTICE_FILE.read_text(encoding="utf-8")
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, json.JSONDecodeError, tomllib.TOMLDecodeError, UnicodeError) as exc:
         print(f"ERROR: unable to load license-preflight inputs: {exc}", file=sys.stderr)
         return 2
 
-    errors: list[str] = []
+    if not isinstance(inventory, dict):
+        print("ERROR: inventory must be an object", file=sys.stderr)
+        return 2
+    errors = declaration_errors(inventory, requirements_text, lock_text, pilot_project, pilot_constraints_text)
+    for section in ("github_actions", "referenced_protocol_implementations"):
+        items = inventory.get(section)
+        if not isinstance(items, list) or any(not isinstance(item, dict) for item in items):
+            errors.append(f"{section} must be a list of objects")
+    packages = inventory.get("transitive_python_snapshot_packages")
+    if not isinstance(packages, list) or any(not isinstance(pkg, str) or not pkg.strip() for pkg in packages):
+        errors.append("transitive_python_snapshot_packages must be a list of nonempty strings")
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
 
     if inventory.get("repository_license_status") != "apache-2.0":
         errors.append("repository_license_status must remain apache-2.0 after the explicit 2026 owner licensing decision")
@@ -110,12 +194,15 @@ def main() -> int:
     if inventory.get("trademark_rights_granted") is not False:
         errors.append("inventory must not claim trademark rights")
 
+    if inventory.get("cross_competition_lane_transfer") is not False:
+        errors.append("inventory must preserve the competition-lane boundary")
+
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
 
-    print("Third-party inventory preflight passed: direct requirements, workflow Action repositories, lock-package names, non-vendoring status, Apache-2.0 LICENSE/NOTICE state, and private/third-party boundaries are internally consistent.")
+    print("Third-party inventory preflight passed: exact direct/lock/pilot declarations, workflow Action repositories, lock-package names, non-vendoring status, Apache-2.0 LICENSE/NOTICE state, and private/third-party boundaries are internally consistent.")
     return 0
 
 
