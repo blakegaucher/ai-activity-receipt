@@ -9,7 +9,7 @@ cryptography==51.0.1
 fqdn==1.6.0
 idna==3.22
 isoduration==20.11.0
-jsonpointer==3.12
+jsonpointer==3.13
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 pycparser==3.12
