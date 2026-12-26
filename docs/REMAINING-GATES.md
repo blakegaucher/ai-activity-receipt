@@ -1,6 +1,6 @@
 # Remaining Gates Dashboard
 
-> **Snapshot:** 2026-09-20  
+> **Original snapshot:** 2026-09-20; methodology wording reconciled 2026-12-26  
 > **Purpose:** Show the shortest path from the current repository state to the next evidence-bearing milestones without confusing technical preparation with external, human, commercial, or administrative evidence.
 
 The repository is technically active and CI-green, but several important gates **cannot be completed by adding more code alone**.
@@ -83,7 +83,7 @@ Use only synthetic development bundles.
 
 **Status:** Open; primary endpoint and wall-clock timing methodology are selected, but the effect target and remaining human-study freeze decisions are still required.
 
-**Decision-support map:** prepared. Every current ledger candidate is now mapped to its implementation/planning consequences in [AR-P003-V0.3-DECISION-SUPPORT.md](AR-P003-V0.3-DECISION-SUPPORT.md), with a machine guard that prevents silent candidate omission or invention. The research review's proposed +5pp / 3pp / +2pp thresholds are preserved as a candidate only; no methodology choice has been made.
+**Decision-support map:** prepared. Every current ledger candidate is now mapped to its implementation/planning consequences in [AR-P003-V0.3-DECISION-SUPPORT.md](AR-P003-V0.3-DECISION-SUPPORT.md), with a machine guard that prevents silent candidate omission or invention. The research review's proposed +5pp / 3pp / +2pp thresholds are preserved as a candidate only; the meaningful effect/precision target and associated thresholds have not been selected. The five earlier methodology decisions remain selected as described above.
 
 **Crossed-design planning tooling:** prepared. The repository now simulates the actual balanced reviewer/case assignment with reviewer/case random effects and two-way clustered uncertainty. This removes the earlier tooling gap but does not select the effect/precision target or freeze the sample size.
 
