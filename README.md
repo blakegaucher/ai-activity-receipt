@@ -24,6 +24,7 @@ The project is developing a **model-neutral activity record and human-facing rec
 
 - Want to see what a receipt contains? Begin with the [illustrative receipt](#illustrative-receipt).
 - Want to verify the software? Begin with [repository-local checks](#reproduce-the-repository-local-checks).
+- Want to reproduce the results independently? Follow the [clean-room handoff](docs/EXTERNAL-REPRODUCTION-HANDOFF.md) for the exact-lock commands, environment checklist and failure-reporting steps.
 - Want to understand what the tests establish? Read the [validation status](#validation-status).
 - Looking for a specific technical document? Browse [project resources](#project-resources).
 
