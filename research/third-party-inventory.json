@@ -39,6 +39,15 @@
       "vendored_source": false
     },
     {
+      "repository": "actions/setup-node",
+      "role": "layla_inspector_node_runtime",
+      "observed_license": "MIT",
+      "observed_license_file": "LICENSE",
+      "observed_ref": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+      "observed_date": "2026-12-27",
+      "vendored_source": false
+    },
+    {
       "repository": "actions/upload-artifact",
       "role": "ci_artifact_upload",
       "observed_license": "MIT",

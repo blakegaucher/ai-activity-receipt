@@ -18,6 +18,7 @@ FILES = (
     "requirements.txt", "requirements-lock.txt", "pyproject.toml",
     "requirements-pilot-ci.txt", ".github/workflows/validate-receipts.yml",
     ".github/workflows/codeql.yml", ".github/workflows/readonly-pilot.yml",
+    ".github/workflows/layla-aiar-inspector.yml",
     "docs/LICENSING.md", "LICENSE", "NOTICE",
 )
 INVENTORY = "research/third-party-inventory.json"
@@ -118,6 +119,16 @@ class InventoryRegression(unittest.TestCase):
                 self.assertNotEqual(code, 0, output)
                 self.assertIn(diagnostic, output)
                 self.assertNotIn("Traceback", output)
+
+    def test_layla_action_inventory_drift(self):
+        code, output = self.run_check(self.edit_inventory(
+            lambda v: v.update(github_actions=[item for item in v["github_actions"]
+                                                if item["repository"] != "actions/setup-node"])
+        ))
+        self.assertNotEqual(code, 0, output)
+        self.assertIn("workflow Action inventory differs", output)
+        self.assertIn("actions/setup-node", output)
+        self.assertNotIn("Traceback", output)
 
     def test_toml_invalid(self):
         code, output = self.run_check(self.replace("pyproject.toml", "[build-system]", "[build-system"))

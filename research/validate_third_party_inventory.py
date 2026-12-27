@@ -25,6 +25,7 @@ WORKFLOWS = [
     ROOT / ".github" / "workflows" / "validate-receipts.yml",
     ROOT / ".github" / "workflows" / "codeql.yml",
     ROOT / ".github" / "workflows" / "readonly-pilot.yml",
+    ROOT / ".github" / "workflows" / "layla-aiar-inspector.yml",
 ]
 LICENSING_DOC = ROOT / "docs" / "LICENSING.md"
 LICENSE_FILE = ROOT / "LICENSE"
