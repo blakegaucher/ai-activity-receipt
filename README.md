@@ -70,6 +70,10 @@ A passing run reproduces repository-local deterministic/synthetic checks only. I
 
 The graphic is an illustrative companion, not a validator, attestation, independent verification, or security certification. Download the raw HTML file from GitHub, then open the saved file in a browser to exercise the controls. If a phone's file viewer does not run the HTML, use the visual preview or a desktop browser. The animation demonstrates a blocked action based on the existing public sample; the placeholder hash is not computed proof.
 
+For the **proposed** viewer acceptance criteria and limitations, see [Receipt view design guidance](docs/RECEIPT-VIEW-DESIGN.md).
+
+The interactive walkthrough links to a fixed [sample snapshot](https://github.com/blakegaucher/ai-activity-receipt/blob/82db7898941099af0e392bfc759b8f2eba6d8167/examples/sample-receipt.json) rather than the moving main branch, preserving the reference used in the illustration. This is an illustrative sample, not production evidence.
+
 ### Examples and schemas
 
 - [Human-readable illustrative receipt](examples/sample-receipt-human-readable.md)
