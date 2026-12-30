@@ -1,4 +1,5 @@
-# Tested dependency snapshot from GitHub Actions on 2026-09-19.
+# Exact validation dependency pins; original CI snapshot: 2026-09-19.
+# Later pin changes require a successful exact-head CI run before acceptance.
 # Python: CPython 3.12.14
 # Keep requirements.txt as the supported-range declaration; use this file for
 # repository CI / exact reproduction of the tested dependency set.
@@ -17,7 +18,7 @@ python-dateutil==4.0.0
 referencing==0.37.0
 rfc3339-validator==0.1.4
 rfc3987==1.3.8
-rpds-py==2026.9.1
+rpds-py==2026.12.2
 six==1.17.0
 typing-extensions==4.16.0
 tzdata==2026.6
